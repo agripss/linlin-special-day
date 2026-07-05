@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 18th Birthday Capsule ✨</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- watermark melayang di sepanjang web -->
+    <div class="watermark-love">web ini dibuat oleh wiwis dengan penuh cinta ✨🪽</div>
+
+    <!-- bg gradient pastel yang super soft -->
+    <div class="pastel-bg"></div>
+
+    <!-- screen 1: arcade start -->
+    <section id="arcade-screen" class="screen active">
+        <div class="arcade-machine">
+            <h1 class="game-title">THE 18th<br>CHAPTER</h1>
+            <p class="game-subtitle">a special quest for my bestfriend 🌸</p>
+            
+            <div class="coin-slot">
+                <div class="light-blink"></div>
+            </div>
+            
+            <button class="btn-start" onclick="nextScreen()">
+                INSERT COIN TO START
+            </button>
+        </div>
+    </section>
+
+    <!-- screen 2: gacha machine -->
+    <section id="gacha-screen" class="screen" style="display: none;">
+        <div class="gacha-container">
+            <h2 class="gacha-title">🔮 MISI 1: PASTEL GACHA 🔮</h2>
+            <p class="gacha-desc">klik tuas bulat di bawah buat dapetin surpris dari wister imut</p>
+            
+            <div class="gacha-machine-box">
+                <div class="gacha-glass">
+                    <div class="mini-ball b1"></div>
+                    <div class="mini-ball b2"></div>
+                    <div class="mini-ball b3"></div>
+                </div>
+                
+                <div class="gacha-crank" id="gacha-crank" onclick="spinCrank()">
+                    <div class="crank-line"></div>
+                </div>
+            </div>
+
+            <div class="capsule-output" id="capsule-output" onclick="openCapsule()">
+                <div class="capsule-gift">
+                    <span class="sparkle">✨</span>
+                    <p id="gift-text">klik akuuu!</p>
+                </div>
+            </div>
+
+            <button id="btn-to-mission2" class="btn-start" style="display:none; margin: 20px auto 0;" onclick="goToMission2()">
+                LANJUT MISI 2 🚀
+            </button>
+        </div>
+    </section>
+
+    <!-- screen 3: catching game -->
+    <section id="game-screen" class="screen" style="display: none;">
+        <div class="game-container">
+            <h2 style="color: #b388ff; margin-bottom: 5px;">🎂 MISI 2: CATCH THE CAKE! 🎂</h2>
+            <p style="font-size: 0.85rem; color: #888; margin-bottom: 10px;">tangkep kue & kado sampai skor 18 yaaa!</p>
+            
+            <div class="score-board">SKOR: <span id="score-val">0</span> / 18</div>
+            
+            <div class="game-area" id="game-area">
+                <div class="basket" id="basket">🧺</div>
+            </div>
+
+            <div class="mobile-controls">
+                <button class="ctrl-btn" onclick="moveBasket('left')">◀</button>
+                <button class="ctrl-btn" onclick="moveBasket('right')">▶</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- screen 4: the grand finale (surat cinta melayang) -->
+    <section id="final-screen" class="screen" style="display: none;">
+        <div class="final-container">
+            <h2 class="final-title">✨ YOU DID IT! ✨</h2>
+            <p class="final-subtitle">ini hadiah utama buat kamu yang udah 18 tahun, open it! 👇</p>
+            
+            <!-- amplop surat melayang -->
+            <div class="floating-letter" id="letter-trigger" onclick="openFinalLetter()">
+                ✉️
+            </div>
+        </div>
+    </section>
+
+    <!-- screen 5: menu seru setelah surat (secret after party) -->
+    <section id="after-party-screen" class="screen" style="display: none;">
+        <div class="party-container">
+            <h2 class="party-title">🎉 AFTER PARTY ZONE 🎉</h2>
+            <p class="party-subtitle">khusus hari ini, kamu bebas klaim apa ajaaa! 👇</p>
+
+            <!-- bagian voucher digital -->
+            <div class="section-label">🎟️ KUPON MASA DEPAN (Klaim Suka-Suka)</div>
+            <div class="voucher-grid">
+                <div class="voucher-card" onclick="flipVoucher(this)">
+                    <div class="v-front">KUPON RAHASIA 1</div>
+                    <div class="v-back">♾️ SESI CURHAT SEUMUR HIDUP (wiwis imut siap jadi rumah ternyaman buat dengerin semua keluh kesahmu tanpa batas waktu nih)</div>
+                </div>
+                <div class="voucher-card" onclick="flipVoucher(this)">
+                    <div class="v-front">KUPON RAHASIA 2</div>
+                    <div class="v-back">🌍 KELILING DUNIA BARENG WIWIS (janji masa depan buat mbolang bareng ke tempat impian kita kalau udah sukses bareng nanti)</div>
+                </div>
+                <div class="voucher-card" onclick="flipVoucher(this)">
+                    <div class="v-front">KUPON RAHASIA 3</div>
+                    <div class="v-back">🌸 SANDARAN CO-PILOT HIDUP (kapan pun dunia lagi capek-capeknya, pundak wiwis yang imut ini selalu gratis buat bersandar sepuasmu)</div>
+                </div>
+            </div>
+
+            <!-- bagian peramal random -->
+            <div class="section-label" style="margin-top: 20px;">🔮 BESTIE FORTUNE TELLER</div>
+            <div class="fortune-box">
+                <p id="fortune-text">klik bola ramalan di bawah buat liat masa depan kitaaa!</p>
+                <div class="fortune-ball" onclick="tellFortune()">🔮</div>
+            </div>
+            
+            <!-- TOMBOL MENU BINTANG KELINCI -->
+            <button class="btn-start" onclick="goToGalaxy()" style="margin-top: 20px; width: 100%; font-size: 0.9rem; padding: 12px; background-color: #b388ff; box-shadow: 0 8px 0px #9565f3;">
+                TERBANG KE GALAXY LINLIN 🌌🐰
+            </button>
+        </div>
+    </section>
+
+    <!-- screen 6: menu bintang lintang kelinci (the galaxy zone) -->
+    <section id="galaxy-screen" class="screen" style="display: none;">
+        <div class="galaxy-container">
+            <h2 class="galaxy-title">✨ LINLIN'S CONSTELLATION ✨</h2>
+            <p class="galaxy-subtitle">rasi bintang kelinci paling terang di langit semesta wiwis 🐰💜</p>
+
+            <!-- sketsa rasi bintang bentuk kelinci -->
+            <div class="constellation-area">
+                <!-- garis-garis rasi bintang -->
+                <svg class="star-lines" viewBox="0 0 200 200">
+                    <line x1="50" y1="40" x2="70" y2="70" />
+                    <line x1="150" y1="40" x2="130" y2="70" />
+                    <line x1="70" y1="70" x2="130" y2="70" />
+                    <line x1="70" y1="70" x2="60" y2="120" />
+                    <line x1="130" y1="70" x2="140" y2="120" />
+                    <line x1="60" y1="120" x2="100" y2="150" />
+                    <line x1="140" y1="120" x2="100" y2="150" />
+                    <line x1="100" y1="150" x2="100" y2="175" />
+                </svg>
+                <!-- bintang-bintang di ujung rasi -->
+                <div class="star-node" style="top: 40px; left: 50px;">⭐</div> <!-- telinga kiri -->
+                <div class="star-node" style="top: 40px; left: 150px;">⭐</div> <!-- telinga kanan -->
+                <div class="star-node" style="top: 70px; left: 70px;">⭐</div> <!-- kepala kiri -->
+                <div class="star-node" style="top: 70px; left: 130px;">⭐</div> <!-- kepala kanan -->
+                <div class="star-node" style="top: 120px; left: 60px;">⭐</div> <!-- pipi kiri -->
+                <div class="star-node" style="top: 120px; left: 140px;">⭐</div> <!-- pipi kanan -->
+                <div class="star-node" style="top: 150px; left: 100px;">⭐</div> <!-- dagu/hidung kelinci -->
+                <div class="star-node" style="top: 175px; left: 100px; font-size: 1.4rem;">🐰</div> <!-- si kelinci linlin -->
+            </div>
+
+            <p class="galaxy-hint">👇 klik salah satu bintang jatuh di bawah buat liat harapan wiwis buat linlin 👇</p>
+            
+            <!-- interaktif kado harapan dari bintang jatuh -->
+            <div class="wish-stars-row">
+                <div class="wish-star" onclick="revealWish(1)">💫<br><span class="w-label">wish 1</span></div>
+                <div class="wish-star" onclick="revealWish(2)">💫<br><span class="w-label">wish 2</span></div>
+                <div class="wish-star" onclick="revealWish(3)">💫<br><span class="w-label">wish 3</span></div>
+            </div>
+
+            <div class="wish-display-box" id="wish-display">
+                <p id="wish-display-text">klik salah satu wish di atas yaaa sayanggg! ✨</p>
+            </div>
+        </div>
+        <!-- TOMBOL MENU PENUTUP FINAL -->
+            <button class="btn-start" onclick="goToEnding()" style="margin-top: 25px; width: 100%; font-size: 0.9rem; padding: 12px; background-color: #ff9aa2; box-shadow: 0 8px 0px #e0838b;">
+                SELESAI & TUTUP QUEST MINGGUAN 🌸🐰
+            </button>
+    </section>
+
+    <!-- screen 7: halaman penutup resmi -->
+    <section id="ending-screen" class="screen" style="display: none;">
+        <div class="ending-container">
+            <div class="ending-emoji">🐰✨🪐</div>
+            <h2 class="ending-title">QUEST COMPLETED!</h2>
+            <p class="ending-text">
+                terima kasih yaaa udah mainin sampai akhiiir! semoga di umur yang ke-18 ini, linlin-ku sayang selalu dilimpahi bahagia se-semesta rayaaa. 
+            </p>
+            <div class="ending-signature">
+                <p>with infinite love,</p>
+                <h4>wiwis cantiik 💖</h4>
+            </div>
+            <p style="font-size: 0.75rem; color: #bbb; margin-top: 20px;">- officialy finished -</p>
+        </div>
+    </section>
+
+    <!-- kertas surat overlay -->
+    <div class="letter-overlay" id="letter-overlay">
+        <div class="letter-content">
+            <button class="close-letter" onclick="closeFinalLetter()">×</button>
+            
+            <!-- SKETSA WAJBAH HIJAB BERDUA -->
+            <div class="sketch-container">
+                <div class="girl glass-girl">
+                    <div class="hijab"></div>
+                    <div class="glasses"></div>
+                    <div class="face-details">
+                        <div class="eyes"></div>
+                        <div class="smile"></div>
+                    </div>
+                </div>
+                <div class="girl normal-girl">
+                    <div class="hijab"></div>
+                    <div class="face-details">
+                        <div class="eyes"></div>
+                        <div class="smile"></div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>dear my bestfriend, my family... 💖</h3>
+            <div class="letter-text">
+                <p>happy 18th birthday sayanggg! my linlinn gilaaa ya ga kerasa kita udah bareng-bareng dari zaman smp dulu, suka duka, main bareng, sampai sekarang kamu udah masuk umur dewasa ajaaa wkwkwk. 😂</p>
+                <p>makasih bangeeet ya udah selalu ada buat aku, udah dengerin semua curhatan random aku, dan selalu jadi orang pertama yang ngedukung aku. kamu tuh bener-bener udah bukan sekadar sahabat lagi, tapi udah aku anggep kayak keluarga sendiri di hidupkuuu.</p>
+                <p>dari sekian banyaknya kata perpisahan yang kita ucapkan, tapi takdir berkata lain, dan menemmpatkan kita di tempat yang sama lagi hehe, ga habis fikri sihh aku, tapi kayanya emang takdir kira bareng deh wkwk</p>
+                <p>di umur yang ke-18 ini, aku doain semoga semua cita-cita kamu tercapai, selalu dikelilingi kebahagiaan, sehat terus, dan pokoknya yang terbaik buat kamu, my loppp! pokoknya kita harus tetep sahabatan sampai jadi nenek-nenek yaaa! love you so muchoo! 🌸✨</p>
+                <br>
+                <p style="text-align: right; font-weight: bold; color: #ff9aa2;">with love, wiwis yang imut ✨</p>
+                
+                <button class="btn-start" onclick="goToAfterParty()" style="margin-top: 25px; width: 100%; font-size: 0.9rem; padding: 12px;">
+                    BUKA HADIAH RAHASIA 🤫🎁
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function nextScreen() {
+            const current = document.getElementById('arcade-screen');
+            const next = document.getElementById('gacha-screen');
+            current.classList.remove('active');
+            current.classList.add('fade-out');
+            setTimeout(() => {
+                current.style.display = 'none';
+                next.style.display = 'flex';
+                setTimeout(() => { next.classList.add('active'); }, 50);
+            }, 800);
+        }
+
+        const memories = [
+            "happy 18th birthday! makasih udah jadi sahabat + keluarga terbaikkuuu 💖",
+            "wish you all the best! sukses terus ya di umur yang ke-18 ini!, my linlin 🎉✨",
+            "happiest birthday sayanggg, cie udah 18th yaa, pokoknya aku doain yang terbaik buat kamu, my loppp"
+        ];
+
+        let isSpinning = false;
+
+        function spinCrank() {
+            if (isSpinning) return; 
+            isSpinning = true;
+            const crank = document.getElementById('gacha-crank');
+            const output = document.getElementById('capsule-output');
+            const giftText = document.getElementById('gift-text');
+            crank.classList.add('spinning');
+            setTimeout(() => {
+                crank.classList.remove('spinning');
+                const randomText = memories[Math.floor(Math.random() * memories.length)];
+                giftText.innerText = randomText;
+                output.classList.add('show-capsule');
+            }, 1000);
+        }
+
+        function openCapsule() {
+            const output = document.getElementById('capsule-output');
+            output.classList.add('opened');
+            document.getElementById('btn-to-mission2').style.display = 'block';
+        }
+
+        function goToMission2() {
+            const current = document.getElementById('gacha-screen');
+            const next = document.getElementById('game-screen');
+            current.classList.remove('active');
+            current.classList.add('fade-out');
+            setTimeout(() => {
+                current.style.display = 'none';
+                next.style.display = 'flex';
+                setTimeout(() => { 
+                    next.classList.add('active');
+                    startGame(); 
+                }, 50);
+            }, 800);
+        }
+
+        let score = 0;
+        let basketPos = 50; 
+        let itemInterval;
+
+        function moveBasket(direction) {
+            if (direction === 'left' && basketPos > 10) {
+                basketPos -= 15;
+            } else if (direction === 'right' && basketPos < 90) {
+                basketPos += 15;
+            }
+            document.getElementById('basket').style.left = basketPos + '%';
+        }
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') moveBasket('left');
+            if (e.key === 'ArrowRight') moveBasket('right');
+        });
+
+        function startGame() {
+            itemInterval = setInterval(() => {
+                if (score >= 18) {
+                    clearInterval(itemInterval);
+                    setTimeout(() => {
+                        goToFinalScreen();
+                    }, 500);
+                    return;
+                }
+                createFallingItem();
+            }, 1200); 
+        }
+
+        function createFallingItem() {
+            const gameArea = document.getElementById('game-area');
+            const item = document.createElement('div');
+            const items = ['🎂', '🎁', '🕯️', '🌸', '✨'];
+            item.innerText = items[Math.floor(Math.random() * items.length)];
+            item.className = 'falling-item';
+            
+            let itemLeft = Math.floor(Math.random() * 80) + 10;
+            item.style.left = itemLeft + '%';
+            item.style.top = '0px';
+            gameArea.appendChild(item);
+
+            let itemTop = 0;
+            let fallSpeed = 4;
+
+            let moveItem = setInterval(() => {
+                itemTop += fallSpeed;
+                item.style.top = itemTop + 'px';
+
+                if (itemTop > 240 && itemTop < 280) {
+                    if (Math.abs(itemLeft - basketPos) < 15) {
+                        score++;
+                        document.getElementById('score-val').innerText = score;
+                        item.remove();
+                        clearInterval(moveItem);
+                    }
+                }
+
+                if (itemTop > 300) {
+                    item.remove();
+                    clearInterval(moveItem);
+                }
+            }, 20);
+        }
+
+        function goToFinalScreen() {
+            const current = document.getElementById('game-screen');
+            const next = document.getElementById('final-screen');
+            current.classList.remove('active');
+            current.classList.add('fade-out');
+            setTimeout(() => {
+                current.style.display = 'none';
+                next.style.display = 'flex';
+                setTimeout(() => { next.classList.add('active'); }, 50);
+            }, 800);
+        }
+
+        function openFinalLetter() {
+            const overlay = document.getElementById('letter-overlay');
+            overlay.classList.add('open');
+        }
+
+        function closeFinalLetter() {
+            const overlay = document.getElementById('letter-overlay');
+            overlay.classList.remove('open');
+        }
+
+        function goToAfterParty() {
+            closeFinalLetter();
+            const current = document.getElementById('final-screen');
+            const next = document.getElementById('after-party-screen');
+            current.classList.remove('active');
+            current.classList.add('fade-out');
+            setTimeout(() => {
+                current.style.display = 'none';
+                next.style.display = 'flex';
+                setTimeout(() => { next.classList.add('active'); }, 50);
+            }, 500);
+        }
+
+        function flipVoucher(card) {
+            card.classList.toggle('flipped');
+        }
+
+        const fortunes = [
+            "🔮 ramalan hari ini: persahabatan kita bakal awet sampai jompo, ghibah bareng di panti jompo pake kursi roda wkwkwk 👩‍🦳💖",
+            "🔮 ramalan hari ini: di umur 18 ini, rezeki kamu bakal melimpah ruah, minimal ditraktir seblak tiap minggu, hehe 🍜✨",
+            "🔮 ramalan hari ini: jodoh kamu masih rahasia semesta, tapi kalau sahabat terbaik kamu ya tetep wiwis mu ini nomor 1 🥇🤣",
+            "🔮 ramalan hari ini: tahun ini kamu bakal makin glow up lahir batin, spek bidadari turun dari kahyangan deh pokoknya🌸👑",
+            "🔮 ramalan hari ini: apa pun impian kamu di umur 18 ini, pasti bakal tercapai dengan mulus semulus jalan tol, aamiin 🚀"
+        ];
+
+        function tellFortune() {
+            const ball = document.querySelector('.fortune-ball');
+            const text = document.getElementById('fortune-text');
+            ball.style.animation = 'spinAround 0.5s ease 2';
+            text.innerText = "sedang menerawang masa depan...";
+            setTimeout(() => {
+                ball.style.animation = '';
+                const randomFortune = fortunes[Math.floor(Math.random() * fortunes.length)];
+                text.innerText = randomFortune;
+            }, 1000);
+        }
+
+        // FUNGSI PINDAH KE GALAXY SCREEN
+        function goToGalaxy() {
+            const current = document.getElementById('after-party-screen');
+            const next = document.getElementById('galaxy-screen');
+            current.classList.remove('active');
+            current.classList.add('fade-out');
+            setTimeout(() => {
+                current.style.display = 'none';
+                next.style.display = 'flex';
+                setTimeout(() => { next.classList.add('active'); }, 50);
+            }, 500);
+        }
+
+        // FUNGSI UNTUK REVEAL WISH BINTANG JATUH
+        const wishes = {
+            1: "⭐ WISH 1: semoga linlin si bunny kesayangan selalu dikelilingi kebahagiaan, dijauhkan dari hal-hal yang bikin sedih, dan senyum manisnya ga pernah hilang 🐰💖",
+            2: "⭐ WISH 2: semoga semua impian, cita-cita, dan apa pun yang lagi linlin perjuangkan di umur 18 ini dipermudah jalannya sampai sukses bareng wiwis mu 🚀🌌",
+            3: "⭐ WISH 3: tetep jadi bintang yang paling bersinar terang yaaa. inget, kalau langit kamu lagi gelap, wiwis mu selalu ada di sini nemenin kamu 🌸💫"
+        };
+
+        function revealWish(num) {
+            const displayBox = document.getElementById('wish-display');
+            const displayText = document.getElementById('wish-display-text');
+            displayBox.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                displayText.innerText = wishes[num];
+                displayBox.style.transform = 'scale(1)';
+            }, 150);
+        }
+
+        // FUNGSI PINDAH KE ENDING SCREEN
+        function goToEnding() {
+            const current = document.getElementById('galaxy-screen');
+            const next = document.getElementById('ending-screen');
+            current.classList.remove('active');
+            current.classList.add('fade-out');
+            setTimeout(() => {
+                current.style.display = 'none';
+                next.style.display = 'flex';
+                setTimeout(() => { next.classList.add('active'); }, 50);
+            }, 500);
+        }
+    </script>
+</body>
+</html>
